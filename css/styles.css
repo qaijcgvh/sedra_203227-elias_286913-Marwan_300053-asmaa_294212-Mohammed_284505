@@ -1,0 +1,149 @@
+/*
+===================================================
+BWP401: دليل فعاليات سوريا - ملف الأنماط المخصص (styles.css)
+الأنماط مخصصة لدعم الوضع الداكن (Dark Mode) وتستخدم Bootstrap
+===================================================
+*/
+
+/* ----------------------------------
+    1. الألوان الأساسية والمتغيرات
+    ---------------------------------- */
+
+:root {
+    /* الألوان الأساسية - الوضع الفاتح (Light Mode) */
+    --primary-color: #ffc107; /* الأصفر التحذيري (Warning Yellow) */
+    --secondary-color: #000000; /* الأسود للنصوص */
+    --bg-light: #ffffff; /* خلفية بيضاء */
+    --text-primary: #000000;
+    --text-secondary: #495057;
+}
+
+[data-bs-theme="dark"] {
+    /* الألوان الأساسية - الوضع الداكن (Dark Mode) */
+    --primary-color: #ffcd39; /* أصفر فاتح */
+    --secondary-color: #212529; /* خلفية داكنة جداً */
+    --bg-light: #212529; /* خلفية داكنة */
+    --text-primary: #f8f9fa; /* نص أبيض */
+    --text-secondary: #adb5bd; /* نص رمادي فاتح */
+}
+
+body {
+    font-family: 'Tajawal', 'Cairo', sans-serif;
+    line-height: 1.7;
+    background-color: var(--bg-light);
+    color: var(--text-primary);
+    direction: rtl; 
+    transition: background-color 0.3s, color 0.3s;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+    color: var(--primary-color);
+    transition: color 0.3s;
+}
+
+/* ----------------------------------
+    2. تخصيص الأجزاء
+    ---------------------------------- */
+
+.hero-section {
+    background-color: var(--bg-light) !important;
+    border-bottom: 3px solid var(--primary-color);
+}
+
+.hero-section h1 {
+    color: var(--primary-color) !important;
+}
+
+/* ----------------------------------
+    3. تخصيص شريط التنقل (Navbar)
+    ---------------------------------- */
+
+#mainNavbar .nav-link {
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+#mainNavbar .nav-link:hover,
+#mainNavbar .nav-link.active {
+    color: var(--primary-color) !important;
+}
+.text-dark {
+    --bs-text-opacity :1;
+    color: rgb(144 157 171) !important;
+}
+/* إصلاح التداخل في زر Toggle */
+.form-check-input {
+    cursor: pointer;
+    z-index: 1001; /* زيادة لضمان الأولوية في النقر */
+}
+
+#toggleLabel {
+    color: var(--primary-color) !important;
+    font-weight: 600;
+    cursor: pointer;
+    z-index: 1000; /* أقل من الـ Input */
+    padding-left: 0.5rem; 
+    margin-right: 50px;
+    
+}
+
+/* ----------------------------------
+    4. تخصيص الأزرار (Buttons)
+    ---------------------------------- */
+
+.btn-category-pill {
+    color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+    background-color: transparent;
+    border-radius: 50px;
+    padding: 0.5rem 1.5rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-category-pill:hover {
+    background-color: var(--primary-color);
+    color: var(--secondary-color);
+    transform: scale(1.05);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* ----------------------------------
+    5. تخصيص البطاقات (Cards)
+    ---------------------------------- */
+
+.card {
+    background-color: var(--bg-light); 
+    transition: background-color 0.3s, transform 0.3s, box-shadow 0.3s;
+    border: 1px solid var(--text-secondary); 
+}
+
+.card .card-footer {
+    background-color: var(--bg-light);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* ----------------------------------
+    6. التذييل (Footer)
+    ---------------------------------- */
+
+.social-links-custom a {
+    color: var(--text-secondary);
+    transition: color 0.3s ease, transform 0.2s ease;
+}
+
+.social-links-custom a:hover {
+    color: var(--primary-color) !important;
+    transform: translateY(-2px);
+}
